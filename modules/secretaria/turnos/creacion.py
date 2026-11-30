@@ -10,6 +10,7 @@ from core.configuracion import (
 )
 from modules.secretaria.pacientes.consultas import buscar_paciente_por_dni
 from modules.secretaria.pacientes.crear import registrar_paciente
+from utils.tabla import imprimir_tabla
 from utils.validaciones import validar_dni
 
 
@@ -109,12 +110,17 @@ def pedir_medico():
         return None
 
     print("\n===== MÉDICOS DISPONIBLES =====")
-
-    for medico in medicos:
-        print(
-            f"{medico['id']} - {medico['nombre']} {medico['apellido']} "
-            f"({medico['especialidad']})"
-        )
+    imprimir_tabla(
+        ["ID", "NOMBRE", "ESPECIALIDAD"],
+        [
+            [
+                medico["id"],
+                f"{medico['nombre']} {medico['apellido']}",
+                medico.get("especialidad", "-"),
+            ]
+            for medico in medicos
+        ],
+    )
 
     while True:
         try:
@@ -204,12 +210,16 @@ def pedir_fecha(fechas_disponibles):
         return None
 
     print("\n===== FECHAS DISPONIBLES =====")
-
-    for numero, (fecha_texto, fecha, _) in enumerate(
-        fechas_disponibles,
-        start=1,
-    ):
-        print(f"{numero}. {DIAS_TEXTO[fecha.weekday()]} {fecha_texto}")
+    imprimir_tabla(
+        ["N°", "DIA", "FECHA"],
+        [
+            [numero, DIAS_TEXTO[fecha.weekday()], fecha_texto]
+            for numero, (fecha_texto, fecha, _) in enumerate(
+                fechas_disponibles,
+                start=1,
+            )
+        ],
+    )
 
     while True:
         opcion = input("\nSeleccione una fecha (0 para cancelar): ").strip()
@@ -235,9 +245,10 @@ def pedir_hora(horarios):
         return None
 
     print("\n===== HORARIOS DISPONIBLES =====")
-
-    for numero, hora in enumerate(horarios, start=1):
-        print(f"{numero}. {hora}")
+    imprimir_tabla(
+        ["N°", "HORA"],
+        [[numero, hora] for numero, hora in enumerate(horarios, start=1)],
+    )
 
     while True:
         opcion = input("\nSeleccione una opción (0 para cancelar): ").strip()
