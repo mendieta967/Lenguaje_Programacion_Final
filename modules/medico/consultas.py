@@ -11,6 +11,7 @@ from core.configuracion import (
 from modules.secretaria.pacientes.consultas import buscar_paciente_por_dni
 from modules.secretaria.turnos.consultas import mostrar_turnos
 from modules.modelos import AtencionClinica, FabricaAtencion
+from utils.tabla import imprimir_tabla
 from utils.validaciones import validar_dni
 
 
@@ -162,12 +163,17 @@ def _pedir_turno(turnos, accion):
 
 def _pedir_atencion(atenciones, accion):
     print(f"\nSeleccione la atención para {accion}.")
-    for atencion in atenciones:
-        print(
-            f"Atención {atencion['id']} - "
-            f"{atencion['fecha_atencion']} - "
-            f"{atencion['observaciones']}"
-        )
+    imprimir_tabla(
+        ["ID", "FECHA", "OBSERVACIONES"],
+        [
+            [
+                atencion["id"],
+                atencion["fecha_atencion"],
+                atencion["observaciones"],
+            ]
+            for atencion in atenciones
+        ],
+    )
 
     while True:
         opcion = input("\nIngrese el ID de la atención (0 para volver): ").strip()

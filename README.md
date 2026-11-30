@@ -5,7 +5,7 @@ Proyecto académico de una aplicación de consola escrita en Python.
 ## Requisitos
 
 - Python 3.13.
-- No se necesitan paquetes externos.
+- Dependencia: `cryptography` (instalar con `python -m pip install -r requirements.txt`).
 
 ## Ejecución
 
@@ -42,10 +42,15 @@ Los archivos `data/usuarios.json`, `data/pacientes.json`, `data/agendas.json`,
 `data/turnos.json` y `data/historiasClinicas.json` están excluidos de Git
 mediante `.gitignore` porque contienen datos locales. No los publiques ni
 compartas.
-Las atenciones médicas y sus adendas se almacenan en
-`data/historiasClinicas.json`, separadas de las reservas. El archivo no cifra
-esos datos ni ofrece controles de acceso fuera de la aplicación. No uses
-información clínica real en este proyecto académico.
+Las atenciones médicas y sus adendas se almacenan cifradas en
+`data/historiasClinicas.json`, separadas de las reservas. La clave se crea
+fuera del repositorio en `%LOCALAPPDATA%\SistemaGestionHospitalaria\historias_clinicas.key`
+al guardar por primera vez. Si el archivo todavía está en JSON sin cifrar, se
+migra al formato cifrado al cargarlo. Conserva una copia segura de la clave:
+sin ella no se podrán recuperar las historias, y no la publiques ni la
+compartas. El cifrado del archivo no reemplaza los controles de acceso de la
+aplicación ni hace recomendable usar datos clínicos reales en este proyecto
+académico.
 
 Cada usuario se guarda con estos campos: `id`, `nombre`, `apellido`, `dni`,
 `usuario`, `password`, `rol` y `activo`. Los usuarios con rol `MEDICO` también

@@ -9,6 +9,7 @@ from modules.secretaria.agenda.horarios import (
     pedir_bloques_horarios,
     pedir_tipo_horario,
 )
+from utils.tabla import imprimir_tabla
 
 
 def _obtener_medicos(ruta_usuarios):
@@ -31,23 +32,17 @@ def _pedir_medico(medicos):
         return None
 
     print("\n===== MÉDICOS DISPONIBLES =====")
-
-    print(
-        f"\n{'ID':<5}"
-        f"{'NOMBRE':<30}"
-        f"{'ESPECIALIDAD':<25}"
+    imprimir_tabla(
+        ["ID", "NOMBRE", "ESPECIALIDAD"],
+        [
+            [
+                medico["id"],
+                f"{medico['nombre']} {medico['apellido']}",
+                medico.get("especialidad", "-"),
+            ]
+            for medico in medicos
+        ],
     )
-
-    print("-" * 60)
-
-    for medico in medicos:
-        nombre_completo = f"{medico['nombre']} {medico['apellido']}"
-
-        print(
-            f"{medico['id']:<5}"
-            f"{nombre_completo:<30}"
-            f"{medico['especialidad']:<25}"
-        )
 
     while True:
 

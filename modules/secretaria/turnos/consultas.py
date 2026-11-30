@@ -2,6 +2,7 @@ from datetime import datetime
 
 from core.configuracion import RUTA_PACIENTES, RUTA_TURNOS, RUTA_USUARIOS, cargar_json
 from utils.validaciones import validar_dni
+from utils.tabla import imprimir_tabla
 
 
 def filtrar_turnos(turnos, fecha=None, id_medico=None, id_paciente=None):
@@ -37,7 +38,7 @@ def mostrar_turnos(turnos):
     }
 
     print("\n===== TURNOS =====")
-
+    filas = []
     for turno in turnos:
         paciente = pacientes_por_id.get(turno["id_paciente"])
         medico = medicos_por_id.get(turno["id_medico"])
@@ -50,15 +51,30 @@ def mostrar_turnos(turnos):
         if medico is not None:
             nombre_medico = f"{medico['nombre']} {medico['apellido']}"
 
-        print("\n" + "-" * 40)
-        print(f"Turno: {turno['id']}")
-        print(f"Fecha: {turno['fecha']}")
-        print(f"Hora: {turno['hora']}")
-        print(f"Paciente: {nombre_paciente}")
-        print(f"DNI: {paciente['dni'] if paciente is not None else 'No encontrado'}")
-        print(f"Médico: {nombre_medico}")
-        print(f"Motivo: {turno.get('motivo_consulta', 'No especificado')}")
-        print(f"Estado: {turno['estado']}")
+        filas.append([
+            turno["id"],
+            turno["fecha"],
+            turno["hora"],
+            nombre_paciente,
+            paciente["dni"] if paciente is not None else "No encontrado",
+            nombre_medico,
+            turno.get("motivo_consulta") or "No especificado",
+            turno["estado"],
+        ])
+
+    imprimir_tabla(
+        [
+            "ID",
+            "FECHA",
+            "HORA",
+            "PACIENTE",
+            "DNI",
+            "MEDICO",
+            "MOTIVO",
+            "ESTADO",
+        ],
+        filas,
+    )
 
 
 def pedir_fecha():
@@ -93,8 +109,17 @@ def pedir_medico():
         return None
 
     print("\n===== MÉDICOS =====")
-    for medico in medicos:
-        print(f"{medico['id']} - {medico['nombre']} {medico['apellido']}")
+    imprimir_tabla(
+        ["ID", "NOMBRE", "ESPECIALIDAD"],
+        [
+            [
+                medico["id"],
+                f"{medico['nombre']} {medico['apellido']}",
+                medico.get("especialidad", "-"),
+            ]
+            for medico in medicos
+        ],
+    )
 
     while True:
         opcion = input("\nIngrese el ID del médico (0 para volver): ").strip()

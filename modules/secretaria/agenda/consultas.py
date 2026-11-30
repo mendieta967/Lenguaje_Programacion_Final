@@ -1,5 +1,6 @@
 from core.configuracion import RUTA_AGENDA, RUTA_USUARIOS, cargar_json
 from modules.secretaria.agenda.horarios import DIA_NOMBRE
+from utils.tabla import imprimir_tabla
 
 
 def buscar_agenda_por_medico(agendas, id_medico):
@@ -27,17 +28,15 @@ def consultar_agenda():
     }
 
     print("\n===== AGENDAS MÉDICAS =====")
-
+    filas = []
     for agenda in agendas:
         medico = medicos.get(agenda["id_medico"])
-        print(f"\nID del médico: {agenda['id_medico']}")
-
         if medico is None:
-            print("Médico: no encontrado")
+            nombre_completo = "No encontrado"
+            especialidad = "-"
         else:
             nombre_completo = f"{medico['nombre']} {medico['apellido']}"
-            print(f"Médico: {nombre_completo}")
-            print(f"Especialidad: {medico['especialidad']}")
+            especialidad = medico.get("especialidad", "-")
 
         bloques = sorted(
             agenda["bloques"],
@@ -48,11 +47,28 @@ def consultar_agenda():
         )
 
         if not bloques:
-            print("No hay horarios configurados.")
+            filas.append([
+                agenda["id_medico"],
+                nombre_completo,
+                especialidad,
+                "Sin horarios",
+                "-",
+                "-",
+            ])
             continue
 
         for bloque in bloques:
             dia = DIA_NOMBRE.get(bloque["dia"], bloque["dia"])
-            print(
-                f"  {dia}: {bloque['inicio']} - {bloque['fin']}"
-            )
+            filas.append([
+                agenda["id_medico"],
+                nombre_completo,
+                especialidad,
+                dia,
+                bloque["inicio"],
+                bloque["fin"],
+            ])
+
+    imprimir_tabla(
+        ["ID MEDICO", "MEDICO", "ESPECIALIDAD", "DIA", "INICIO", "FIN"],
+        filas,
+    )

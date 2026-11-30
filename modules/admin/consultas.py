@@ -1,4 +1,5 @@
 from core.configuracion import cargar_json
+from utils.tabla import imprimir_tabla
 
 
 def listar_usuarios(ruta_usuarios):
@@ -9,33 +10,23 @@ def listar_usuarios(ruta_usuarios):
         print("\nNo hay usuarios registrados.")
         return
 
-    print("\n" + "=" * 90)
-    print("LISTA DE USUARIOS")
-    print("=" * 90)
-    print(
-        f"{'ID':<4}"
-        f"{'NOMBRE':<25}"
-        f"{'DNI':<12}"
-        f"{'USUARIO':<15}"
-        f"{'ROL':<12}"
-        f"{'ESPECIALIDAD':<25}"
-        f"{'ESTADO':<10}"
+    print("\n===== LISTA DE USUARIOS =====")
+    filas = [
+        [
+            usuario["id"],
+            f"{usuario['nombre']} {usuario['apellido']}",
+            usuario["dni"],
+            usuario["usuario"],
+            usuario["rol"],
+            usuario.get("especialidad", "-"),
+            "Activo" if usuario["activo"] else "Inactivo",
+        ]
+        for usuario in usuarios
+    ]
+    imprimir_tabla(
+        ["ID", "NOMBRE", "DNI", "USUARIO", "ROL", "ESPECIALIDAD", "ESTADO"],
+        filas,
     )
-    print("-" * 105)
-
-    for usuario in usuarios:
-        estado = "Activo" if usuario["activo"] else "Inactivo"
-        nombre_completo = usuario["nombre"] + " " + usuario["apellido"]
-
-        print(
-            f"{usuario['id']:<4}"
-            f"{nombre_completo:<25}"
-            f"{usuario['dni']:<12}"
-            f"{usuario['usuario']:<15}"
-            f"{usuario['rol']:<12}"
-            f"{usuario.get('especialidad', '-'):<25}"
-            f"{estado:<10}"
-        )
 
 
 def buscar_usuario_por_id(usuarios, id_usuario):

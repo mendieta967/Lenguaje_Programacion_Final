@@ -10,6 +10,7 @@ from modules.secretaria.agenda.consultas import (
 )
 from modules.secretaria.agenda.horarios import DIA_NOMBRE
 from datetime import datetime
+from utils.tabla import imprimir_tabla
 
 
 def _confirmar_eliminacion(id_medico, dia=None):
@@ -89,16 +90,20 @@ def _pedir_dia(agenda):
         return None
 
     print("\nSeleccione el día que desea eliminar:")
-
-    for numero, dia in enumerate(dias, start=1):
-        horarios = [
-            f"{bloque['inicio']}-{bloque['fin']}"
-            for bloque in agenda["bloques"]
-            if bloque["dia"] == dia
+    filas = [
+        [
+            numero,
+            DIA_NOMBRE[dia],
+            ", ".join(
+                f"{bloque['inicio']}-{bloque['fin']}"
+                for bloque in agenda["bloques"]
+                if bloque["dia"] == dia
+            ),
         ]
-        print(f"{numero}. {DIA_NOMBRE[dia]} ({', '.join(horarios)})")
-
-    print("0. Volver")
+        for numero, dia in enumerate(dias, start=1)
+    ]
+    filas.append([0, "Volver", "-"])
+    imprimir_tabla(["N°", "DIA", "HORARIOS"], filas)
 
     while True:
         opcion = input("Opción: ").strip()

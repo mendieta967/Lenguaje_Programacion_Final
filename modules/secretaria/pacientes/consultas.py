@@ -1,4 +1,31 @@
 from core.configuracion import cargar_json
+from utils.tabla import imprimir_tabla
+
+
+ENCABEZADOS_PACIENTES = [
+    "ID",
+    "NOMBRE COMPLETO",
+    "DNI",
+    "TELEFONO",
+    "DIRECCION",
+    "FECHA NACIMIENTO",
+    "ESTADO",
+]
+
+
+def _filas_pacientes(pacientes):
+    return [
+        [
+            paciente["id"],
+            f"{paciente['nombre']} {paciente['apellido']}",
+            paciente["dni"],
+            paciente["telefono"],
+            paciente["direccion"],
+            paciente["fecha_nacimiento"],
+            "Activo" if paciente["activo"] else "Inactivo",
+        ]
+        for paciente in pacientes
+    ]
 
 
 def listar_pacientes(ruta_pacientes):
@@ -10,9 +37,7 @@ def listar_pacientes(ruta_pacientes):
         return
 
     print("\n===== LISTA DE PACIENTES =====")
-
-    for paciente in pacientes:
-        mostrar_paciente(paciente)
+    imprimir_tabla(ENCABEZADOS_PACIENTES, _filas_pacientes(pacientes))
 
 
 def mostrar_paciente(paciente):
@@ -118,8 +143,11 @@ def buscar_paciente(ruta_pacientes):
 
     if len(pacientes_encontrados) == 1:
         print("\nPaciente encontrado:")
-    else:
-        print("\nPacientes encontrados:")
+        mostrar_paciente(pacientes_encontrados[0])
+        return
 
-    for paciente in pacientes_encontrados:
-        mostrar_paciente(paciente)
+    print("\nPacientes encontrados:")
+    imprimir_tabla(
+        ENCABEZADOS_PACIENTES,
+        _filas_pacientes(pacientes_encontrados),
+    )
