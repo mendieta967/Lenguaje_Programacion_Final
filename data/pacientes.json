@@ -68,5 +68,25 @@
         "direccion": "mz 34 LT 12",
         "fecha_nacimiento": "30/04/1970",
         "activo": true
+    },
+    {
+        "id": 8,
+        "nombre": "pedro",
+        "apellido": "olortmegui",
+        "dni": "95211565",
+        "telefono": "123456789",
+        "direccion": "velez sarfield 227",
+        "fecha_nacimiento": "12/01/1995",
+        "activo": true
+    },
+    {
+        "id": 9,
+        "nombre": "pedor",
+        "apellido": "ddd",
+        "dni": "98761234",
+        "telefono": "098765432",
+        "direccion": "ffffff",
+        "fecha_nacimiento": "12/06/2000",
+        "activo": true
     }
 ]

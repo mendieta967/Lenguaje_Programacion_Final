@@ -52,7 +52,8 @@
         "fecha": "25/11/2026",
         "hora": "12:00",
         "motivo_consulta": "dolor de corazon",
-        "estado": "RESERVADO"
+        "estado": "ATENDIDO",
+        "id_atencion": 1
     },
     {
         "id": 6,
@@ -108,6 +109,15 @@
         "fecha": "30/11/2026",
         "hora": "13:00",
         "motivo_consulta": "perdida de memoria",
+        "estado": "RESERVADO"
+    },
+    {
+        "id": 12,
+        "id_paciente": 8,
+        "id_medico": 3,
+        "fecha": "14/12/2026",
+        "hora": "09:00",
+        "motivo_consulta": "dolor de panza",
         "estado": "RESERVADO"
     }
 ]
